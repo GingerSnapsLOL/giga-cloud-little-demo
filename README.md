@@ -240,7 +240,7 @@ uv run python -m giga_cloud_little_demo.bert.train \
 **Infer** (CLI):
 
 ```bash
-uv run python -m giga_cloud_little_demo.bert.infer --model_dir artifacts/bert_sst2 --text "This movie is great!"
+uv run python -m giga_cloud_little_demo.bert.infer --model_dir artifacts/bert_sst2 --text "I like these job requirements!"
 ```
 
 ---
@@ -276,7 +276,7 @@ uv run python -m giga_cloud_little_demo.mistral.train \
 uv run python -m giga_cloud_little_demo.mistral.infer \
   --base_model mistralai/Mistral-7B-Instruct-v0.2 \
   --adapter_dir artifacts/mistral_lora \
-  --prompt "User: What is ML?\nAssistant:" \
+  --prompt "User: What cloud provider company do?\nAssistant:" \
   --max_new_tokens 128
 ```
 
@@ -313,12 +313,12 @@ curl http://localhost:8000/health
 # BERT
 curl -X POST http://localhost:8000/bert/predict \
   -H "Content-Type: application/json" \
-  -d '{"text":"This movie was great!"}'
+  -d '{"text":"I like these job requirements!"}'
 
 # Mistral
 curl -X POST http://localhost:8000/mistral/generate \
   -H "Content-Type: application/json" \
-  -d '{"prompt":"User: What is LoRA?\nAssistant:","max_new_tokens":100,"temperature":0.7}'
+  -d '{"prompt":"User: How to find normal job?\nAssistant:","max_new_tokens":100,"temperature":0.7}'
 ```
 
 ---
@@ -341,7 +341,7 @@ Sequence classification with BERT.
 
 ```json
 {
-  "text": "This movie is fantastic!"
+  "text": "I like these job requirements!"
 }
 ```
 
@@ -364,7 +364,7 @@ Text generation with Mistral + LoRA.
 
 ```json
 {
-  "prompt": "User: What is machine learning?\nAssistant:",
+  "prompt": "User: How to find normal job?\nAssistant:",
   "max_new_tokens": 128,
   "temperature": 0.7
 }
@@ -374,7 +374,7 @@ Text generation with Mistral + LoRA.
 
 ```json
 {
-  "text": "Machine learning is a subset of artificial intelligence..."
+  "text": "To find a normal job, start by updating your resume and checking job boards like LinkedIn or Indeed. Network with people in your field, apply to roles that match your skills, and prepare for interviews."
 }
 ```
 
@@ -464,7 +464,7 @@ https://<pod-id>-8000.proxy.runpod.net
 curl https://<pod-id>-8000.proxy.runpod.net/health
 curl -X POST https://<pod-id>-8000.proxy.runpod.net/mistral/generate \
   -H "Content-Type: application/json" \
-  -d '{"prompt":"User: What is LoRA?\nAssistant:","max_new_tokens":100}'
+  -d '{"prompt":"User: What cloud provider company do?\nAssistant:","max_new_tokens":100}'
 ```
 
 ### Training on RunPod
