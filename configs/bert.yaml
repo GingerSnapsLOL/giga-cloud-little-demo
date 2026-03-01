@@ -1,0 +1,10 @@
+model_name: distilbert-base-uncased
+dataset: glue
+subset: sst2
+output_dir: artifacts/bert_sst2
+epochs: 1
+lr: 2e-5
+batch_size: 16
+max_length: 256
+log_wandb: true
+log_mlflow: true

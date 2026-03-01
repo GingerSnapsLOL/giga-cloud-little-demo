@@ -1,0 +1,17 @@
+model_name: mistralai/Mistral-7B-Instruct-v0.2
+dataset_name: HuggingFaceH4/ultrachat_200k
+train_split: "train_sft[:1000]"
+eval_split: "test_sft[:200]"
+
+output_dir: artifacts/mistral_lora
+output_dir_unsloth: artifacts/mistral_lora_unsloth
+max_seq_len: 1024
+load_in_4bit: true
+lora_r: 16
+lora_alpha: 16
+lora_dropout: 0.05
+epochs: 1
+lr: 2e-4
+grad_accum: 8
+log_wandb: true
+log_mlflow: true

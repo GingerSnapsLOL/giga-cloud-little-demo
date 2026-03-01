@@ -1,0 +1,12 @@
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+
+model:
+  bert_checkpoint: artifacts/bert
+  mistral_checkpoint: artifacts/mistral_lora
+
+inference:
+  max_length: 512
+  batch_size: 8

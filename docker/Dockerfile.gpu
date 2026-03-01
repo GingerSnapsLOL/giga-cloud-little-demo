@@ -1,0 +1,33 @@
+# GPU image for RunPod / local inference (Mistral needs CUDA)
+FROM pytorch/pytorch:2.10.0-cuda12.6-cudnn9-runtime
+
+WORKDIR /app
+
+
+ENV UV_PROJECT_ENVIRONMENT=/app/.venv
+ENV PATH="/app/.venv/bin:$PATH"
+ENV PYTHONPATH=/app/src
+ENV PYTHONUNBUFFERED=1
+
+ENV HF_HOME=/app/.cache/huggingface
+ENV TRANSFORMERS_CACHE=/app/.cache/huggingface
+ENV HF_DATASETS_CACHE=/app/.cache/huggingface/datasets
+
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
+# Copy project files
+COPY pyproject.toml uv.lock ./
+COPY src ./src
+COPY configs ./configs
+
+# Install deps — HF backend only (no Unsloth); torch already in base with CUDA
+RUN uv sync --frozen --no-dev --extra hf
+ENV PATH="/app/.venv/bin:$PATH"
+
+ENV PYTHONPATH=/app/src
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8000
+
+CMD ["python", "-m", "uvicorn", "giga_cloud_little_demo.service.app:app", "--host", "0.0.0.0", "--port", "8000"]
