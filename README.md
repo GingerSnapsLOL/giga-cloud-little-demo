@@ -30,6 +30,7 @@ Demo project for BERT (sequence classification) and Mistral (LoRA fine-tuning) w
 - [Environment Variables](#environment-variables)
 - [Make Commands](#make-commands)
 - [Testing](#testing)
+- [Scope & Extensions](#scope--extensions)
 
 ---
 
@@ -615,3 +616,15 @@ make smoke
 BASE_URL=http://localhost:8000 bash scripts/smoke_test.sh
 ```
 
+---
+
+## Scope & Extensions
+
+This demo focuses on fine-tuning and serving Transformer models (BERT and Mistral with LoRA).
+
+Beyond this demo, I have experience building:
+- Retrieval-Augmented Generation (RAG) systems using vector databases such as Qdrant and Chroma
+- Multi-agent LLM systems using frameworks like LangChain, LangGraph, and LlamaIndex
+- Tool-augmented agents and structured LLM pipelines
+
+These components are not implemented in this repository but can be integrated on top of the existing architecture.
